@@ -1,8 +1,9 @@
 # API Contents
-1. Hellfuzz
+1. <a href="hellfuzz">Hellfuzz</a>
 2. Hellfire
 3. Hellprompt
 
+<a name="hellfuzz"/>
 # Hellfuzz
 ## API Overview
 ### Methods
@@ -205,7 +206,7 @@ The structure of the configuration object that acts as a subscriber.
 | ------------- |-------------|
 | trigger      | An array of one or more strings. <br>Each string represents a key or keychord (a key with modifiers). <br>Keychords use the `+` symbol as a separator. <br>With keychords, the order of the modifier keys does not matter and as a convention they should preceed the letter that represents the non-modifier character. |
 | fireIfModeIs | Optional. A Hellfire Mode object. If Hellfire is not in this mode when `trigger` is fired, the trigger is ignored. When nil is assigned, Hellfire's `ANY` mode is assigned|
-| callback | A function that will be called if this `trigger` is fired. The function should expect a context object as an argument.<br> The context object contains the following properties:<br><ul> <li>`hellfire`: A reference to Hellfire for access to its methods.</li> <li>`mode`: The mode that Hellfire was in when the `trigger` fired.</li> <li>`trigger`: The `trigger` in the format configured in the KeyfireHandler.</li> <li>`triggerAsString`: The `trigger` reduced to a more readable string.</li> <li>`app`: The frontmost app that was in focus when the `trigger` fired.</li> <li>`window`: The frontmost window that was in focus when the `trigger` fired.</li> </ul>  |
+| callback | A function that will be called if this `trigger` is fired. The function should expect a context object as an argument.<br> The context object contains the following properties:<br><ul> <li>`hellfire`: A reference to Hellfire for access to its methods.</li> <li>`mode`: The mode that Hellfire was in when the `trigger` fired.</li> <li>`trigger`: The `trigger` in the format configured in the KeyfireHandler.</li> <li>`triggerAsString`: The `trigger` reduced to a more readable string.</li> <li>`app`: The frontmost app that was in focus when the `trigger` fired.</li> <li>`window`: The frontmost window that was in focus when the `trigger` fired.</li> </ul> <br>The function can optionally return a table with the following properties:<ul><li>`exitAfterCallback`: Boolean. If `true`, Hellfire will stay open after the callback is called, ready for further triggers</li></ul> |
 
 Example usage
 ```lua
@@ -240,7 +241,16 @@ local keyfireHandler = {
 
 hellfire.addSubscriber(keyfireHandler)
 ```
+```lua
+-- Example of a callback that will keep 
+-- Hellfire open after it is triggered
 
+local carryOnCallback = function()
+	hs.alert('🤘')
+	
+	return { exitAfterCallback = false } -- keep Hellfire open
+end
+```
 
 ### Modes
 #### Hellfire Modes
