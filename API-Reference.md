@@ -1,9 +1,10 @@
 # API Contents
-1. <a href="hellfuzz">Hellfuzz</a>
-2. Hellfire
-3. Hellprompt
+1. [Hellfuzz](#hellfuzz)
+2. [Hellfire](#hellfire)
+3. [Hellprompt](#hellprompt)
 
 <a name="hellfuzz"/>
+
 # Hellfuzz
 ## API Overview
 ### Methods
@@ -94,7 +95,7 @@ Example usage
 local openHackernoon = {
         choice = {
         	text = "Open Hackernoon"
-		},
+	},
         callback = function(choice) hs.urlevent.openURL("https://hackernoon.com") end,
         showInFirstChoiceSet = true,
 }
@@ -132,6 +133,7 @@ local commonLinks = {
 
 hellfuzz.addSubscriber(openHackernoon)
 ```
+<a name="hellfire"/>
 
 # Hellfire
 ## API Overview
@@ -276,7 +278,7 @@ The structure of a Hellfire Mode configuration object
 | name | String. The display name of the mode |
 | style | Optional. Table of values to style the color of background, modeDisplay text and key caster text |
 
-
+<a name="hellprompt"/>
 
 # Hellprompt
 ## API Overview
